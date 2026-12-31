@@ -124,6 +124,11 @@ def main():
         for f in (data/'outputs').glob('*.csv'):
             shutil.copyfile(f,out/f.name)
         shutil.copytree(data/'outputs/audit',out/'audit')
+        # Figure 2 uses the four reference means from the archived truth pools.
+        (out/'truth').mkdir()
+        for system in 'ABCD':
+            name=f'truth_{system}.npz'
+            shutil.copyfile(data/'outputs/truth'/name,out/'truth'/name)
     else:
         for f in ['generation_log','generation_summary','nominal_isolated','nominal_all_arms','base_models_census',
                   'reference_readings_nominal','coverage_summary','coverage_summary_dayslik']:
