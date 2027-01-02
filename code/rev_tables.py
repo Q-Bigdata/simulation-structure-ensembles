@@ -308,17 +308,20 @@ for s in "CD":
 L += ["\\bottomrule", "\\end{tabular}"]
 write("tab_ec_isolated.tex", "\n".join(L) + "\n")
 
-VAR = [("SMA", "SMA (class-pooled)"), ("SMA, prior per class", "SMA, prior per class"), ("SMA, first version", "SMA, unpooled (plug-in)")]
-L = ["\\begin{tabular}{@{}llrrrrrr@{}}", "\\toprule",
-     " & & \\multicolumn{2}{c}{Coverage, current} & \\multicolumn{2}{c}{Coverage, what-if} & ESS & Weight on\\\\",
-     "\\cmidrule(lr){3-4}\\cmidrule(lr){5-6}",
-     "System & Variant & $n=10$ & $n=40$ & $n=10$ & $n=40$ & mean, $n=40$ & true behaviour, $n=40$\\\\", "\\midrule"]
+VAR = [("SMA", "SMA (class-pooled)"), ("SMA, prior per class", "SMA, prior per class"),
+       ("SMA, first version", "SMA, unpooled (plug-in)"), ("best fit, pooled", "Best fit, pooled classes")]
+L = ["\\begin{tabular}{@{}llrrrrrrrrrr@{}}", "\\toprule",
+     " & & \\multicolumn{4}{c}{Coverage, current} & \\multicolumn{4}{c}{Coverage, what-if} & ESS & Weight on\\\\",
+     "\\cmidrule(lr){3-6}\\cmidrule(lr){7-10}",
+     "System & Method / variant & $n=5$ & $10$ & $20$ & $40$ & $n=5$ & $10$ & $20$ & $40$ & mean, $40$ & true, $40$\\\\", "\\midrule"]
 for s in "ABCD":
     for i, (m, lab) in enumerate(VAR):
         e = cv(s, "current", m, 40, "ess")
         wt = sup[(sup.study == s) & (sup.target == "current") & (sup.n == 40)].w_true.iloc[0] if m == "SMA" else np.nan
-        L.append(f"{SYS[s] if i == 0 else ''} & {lab} & {f(cv(s, 'current', m, 10), 3)} & {f(cv(s, 'current', m, 40), 3)} & "
-                 f"{f(cv(s, 'whatif', m, 10), 3)} & {f(cv(s, 'whatif', m, 40), 3)} & {'--' if np.isnan(e) else f'{e:,.0f}'.replace(',', '{,}')} & {f(wt, 2)}\\\\")
+        L.append(f"{SYS[s] if i == 0 else ''} & {lab} & " +
+                 " & ".join(f(cv(s, "current", m, n), 3) for n in (5, 10, 20, 40)) + " & " +
+                 " & ".join(f(cv(s, "whatif", m, n), 3) for n in (5, 10, 20, 40)) +
+                 f" & {'--' if np.isnan(e) else f'{e:,.0f}'.replace(',', '{,}')} & {f(wt, 2)}\\\\")
     if s != "D":
         L.append("\\addlinespace[2pt]")
 L += ["\\bottomrule", "\\end{tabular}"]

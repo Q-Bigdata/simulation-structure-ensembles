@@ -110,11 +110,13 @@ plt.close(fig)
 S = pd.read_csv(os.path.join(OUT, "coverage_v2_summary.csv"))
 FAM = {"SMA": ("SMA", "equal-weight ensemble"), "oracle + data": ("oracle + data", "oracle"),
        "random program + data": ("random program + data", "random program"),
+       "best fit, pooled": ("best fit, pooled", None),
        "best fit, first version": ("best fit, first version", None), "Student t": ("Student t", None)}
 STY = {"SMA": dict(color="#1f4e9a", marker="o", ls="-", lw=1.6, label="SMA"),
        "oracle + data": dict(color="#6B6B6B", marker="D", ls="--", lw=1.0, label="true structure (oracle)"),
        "random program + data": dict(color="#C77C1E", marker="v", ls="-", lw=1.0, label="one random program"),
-       "best fit, first version": dict(color="#7a4a9e", marker="s", ls=":", lw=1.0, label="best-fitting program (unpooled, plug-in)"),
+       "best fit, pooled": dict(color="#C0392B", marker="P", mfc="white", mew=0.9, ls=(0, (4, 1.5)), lw=1.1, label="best fit, pooled classes"),
+       "best fit, first version": dict(color="#7a4a9e", marker="s", ls=":", lw=1.0, label="best fit, unpooled (plug-in)"),
        "Student t": dict(color="#2e8b57", marker="^", ls="-.", lw=1.0, label="Student t from the observations")}
 POS = {0: 0, 5: 1, 10: 2, 20: 3, 40: 4}
 
@@ -142,9 +144,10 @@ for j, st in enumerate("ABCD"):
             if not len(a):
                 continue
             xp = [POS[int(v)] for v in a[:, 0]]
-            ax.plot(xp, a[:, 1], ms=3.2, zorder=3 if k == "SMA" else 2, **sty)
+            z = 4 if k == "SMA" else (3 if k == "best fit, pooled" else 2)
+            ax.plot(xp, a[:, 1], ms=3.4 if k == "best fit, pooled" else 3.2, zorder=z, **sty)
             if k == "SMA":
-                ax.vlines(xp, a[:, 2], a[:, 3], color=sty["color"], lw=0.8, zorder=3)
+                ax.vlines(xp, a[:, 2], a[:, 3], color=sty["color"], lw=0.8, zorder=4)
         ax.set_xticks(range(5)); ax.set_xticklabels(["0", "5", "10", "20", "40"]); ax.set_ylim(0.25, 1.02); ax.set_xlim(-0.3, 4.3)
         if i == 0:
             ax.set_title(SN[st])
