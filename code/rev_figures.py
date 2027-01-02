@@ -1,4 +1,4 @@
-"""Revision: Figures 1-5 of the revised manuscript, from the result files.
+"""Generate Figures 1-5 from the archived result files in outputs/.
 
 Writes figures/fig1_framework.png ... fig5_attribution.png (or $FIG_DIR).
 Plain matplotlib; no other dependency.
@@ -111,10 +111,10 @@ S = pd.read_csv(os.path.join(OUT, "coverage_v2_summary.csv"))
 FAM = {"SMA": ("SMA", "equal-weight ensemble"), "oracle + data": ("oracle + data", "oracle"),
        "random program + data": ("random program + data", "random program"),
        "best fit, first version": ("best fit, first version", None), "Student t": ("Student t", None)}
-STY = {"SMA": dict(color="#1f4e9a", marker="o", ls="-", lw=1.6, label="SMA (revised)"),
+STY = {"SMA": dict(color="#1f4e9a", marker="o", ls="-", lw=1.6, label="SMA"),
        "oracle + data": dict(color="#6B6B6B", marker="D", ls="--", lw=1.0, label="true structure (oracle)"),
        "random program + data": dict(color="#C77C1E", marker="v", ls="-", lw=1.0, label="one random program"),
-       "best fit, first version": dict(color="#7a4a9e", marker="s", ls=":", lw=1.0, label="best-fitting program (first version)"),
+       "best fit, first version": dict(color="#7a4a9e", marker="s", ls=":", lw=1.0, label="best-fitting program (unpooled, plug-in)"),
        "Student t": dict(color="#2e8b57", marker="^", ls="-.", lw=1.0, label="Student t from the observations")}
 POS = {0: 0, 5: 1, 10: 2, 20: 3, 40: 4}
 
@@ -188,7 +188,7 @@ for i, (s, e, ttl) in enumerate(PAN):
     ax.set_yticks(y); ax.set_yticklabels([L4[s][a] for a in d1.arm]); ax.set_ylim(-0.6, len(d1) - 0.4)
     ax.set_title(ttl); ax.margins(x=0.05)
     if i == 3:
-        ax.set_xlabel("Structural SD (in replication SDs)")
+        ax.set_xlabel("Signed structural SD (in replication SDs)")
     ax2 = axes[i, 1]
     left = np.zeros(len(d1))
     for rd in ORDER[s]:
@@ -236,11 +236,11 @@ axes[2].plot(xp, fa.max(0), color="#6B6B6B", lw=0.8, zorder=1)
 for a in axes[:2]:
     a.axhline(0.95, color="#9a9a9a", lw=0.6, zorder=0); a.set_ylim(-0.03, 1.03)
 axes[0].set_ylabel("SMA coverage"); axes[0].set_title("Current performance"); axes[1].set_title("Demand +15%")
-axes[2].set_ylabel("Share flagged by support check"); axes[2].set_title("Support check"); axes[2].set_ylim(-0.03, 1.03)
+axes[2].set_ylabel("Flagged share"); axes[2].set_title("Support check"); axes[2].set_ylim(-0.03, 1.03)
 for a in axes:
     a.set_xticks(xp); a.set_xticklabels(["5", "10", "20", "40"]); a.set_xlabel("Observations $n$"); a.set_xlim(-0.3, 3.3)
 for a, l in zip(axes, "abc"):
-    letter(a, l)
+    letter(a, l, dx=-0.20, dy=1.03)
 h, l = axes[0].get_legend_handles_labels(); h2, l2 = axes[2].get_legend_handles_labels()
 fig.legend(h + h2, l + l2, loc="outside lower center", ncols=3, fontsize=7)
 fig.savefig(os.path.join(FIG, "fig4_missing_support.png"))

@@ -1,5 +1,5 @@
-"""Revision: every table of the revised manuscript, written as LaTeX from the
-result files in outputs/.  Run after the analysis scripts (see reproduce.py).
+"""Write the 18 LaTeX table fragments from the archived result files in outputs/.
+Run after the analysis scripts (see reproduce.py).
 
 Output folder: outputs/tables (or $TABLES_DIR).
 """
@@ -140,7 +140,7 @@ def cv(st, tg, m, n, col="coverage"):
 
 
 METH = [("SMA", "equal-weight ensemble", "SMA"), ("One random program", "random program", "random program + data"),
-        ("Best fit, first version", None, "best fit, first version"), ("Best fit, pooled classes", None, "best fit, pooled"),
+        ("Best fit, unpooled (plug-in)", None, "best fit, first version"), ("Best fit, pooled classes", None, "best fit, pooled"),
         ("Student $t$", None, "Student t"), ("True structure (oracle)", "oracle", "oracle + data")]
 L = ["\\begin{tabular}{@{}llrrrrrr@{}}", "\\toprule",
      " & & \\multicolumn{4}{c}{Current performance} & \\multicolumn{2}{c}{Demand $+15\\%$}\\\\",
@@ -268,7 +268,7 @@ ag = pd.read_csv(os.path.join(OUT, "audit", "coder_agreement.csv"))
 cf = pd.read_csv(os.path.join(OUT, "audit", "confusion_code_vs_classifiers.csv"))
 fc = pd.read_csv(os.path.join(OUT, "fingerprint_classes.csv"))
 L = ["\\begin{tabular}{@{}lrrrrrrr@{}}", "\\toprule",
-     " & \\multicolumn{3}{c}{Code audit} & \\multicolumn{2}{c}{Behaviour classes} & \\multicolumn{2}{c}{First-version classifier, wrong}\\\\",
+     " & \\multicolumn{3}{c}{Code audit} & \\multicolumn{2}{c}{Behaviour classes} & \\multicolumn{2}{c}{Output-based classifier, wrong}\\\\",
      "\\cmidrule(lr){2-4}\\cmidrule(lr){5-6}\\cmidrule(lr){7-8}",
      "System & Programs & Second-coded & Agreement & original (30) & all bundled (78) & design (30) & nominal (78)\\\\", "\\midrule"]
 for s in "ABCD":
@@ -308,7 +308,7 @@ for s in "CD":
 L += ["\\bottomrule", "\\end{tabular}"]
 write("tab_ec_isolated.tex", "\n".join(L) + "\n")
 
-VAR = [("SMA", "SMA (revised)"), ("SMA, prior per class", "SMA, prior per class"), ("SMA, first version", "SMA, first version")]
+VAR = [("SMA", "SMA (class-pooled)"), ("SMA, prior per class", "SMA, prior per class"), ("SMA, first version", "SMA, unpooled (plug-in)")]
 L = ["\\begin{tabular}{@{}llrrrrrr@{}}", "\\toprule",
      " & & \\multicolumn{2}{c}{Coverage, current} & \\multicolumn{2}{c}{Coverage, what-if} & ESS & Weight on\\\\",
      "\\cmidrule(lr){3-4}\\cmidrule(lr){5-6}",
